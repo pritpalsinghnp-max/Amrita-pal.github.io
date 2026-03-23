@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Pritpal ❤️ Amrita</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  text-align:center;
+  background:linear-gradient(#fff6cc,#ffd6eb);
+  overflow:hidden;
+}
+
+h2{
+  margin-top:100px;
+}
+
+#flower{
+  font-size:90px;
+  cursor:pointer;
+  transition:transform 0.5s;
+}
+
+#flower:hover{
+  transform:scale(1.2);
+}
+
+#tree{
+  display:none;
+  font-size:110px;
+  margin-top:20px;
+  animation:grow 2s ease forwards;
+}
+
+@keyframes grow{
+  from{transform:scale(0);}
+  to{transform:scale(1);}
+}
+
+#message{
+  display:none;
+  font-size:34px;
+  color:#c2185b;
+  margin-top:20px;
+}
+
+#timer{
+  font-size:24px;
+  margin-top:10px;
+  color:#333;
+}
+
+/* floating hearts */
+.heart{
+  position:fixed;
+  color:red;
+  font-size:22px;
+  animation:float 6s linear infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(100vh);}
+  100%{transform:translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<h2>Click the flower 🌻</h2>
+
+<div id="flower" onclick="growLove()">🌻</div>
+
+<div id="tree">🌳🌸🌸</div>
+
+<div id="message">
+Pritpal loves Amrita ❤️ forever
+</div>
+
+<div id="timer"></div>
+
+<audio id="music" autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5c2b7b7c67.mp3?filename=romantic-piano-110624.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+function growLove(){
+  document.getElementById("flower").style.display="none";
+  document.getElementById("tree").style.display="block";
+  document.getElementById("message").style.display="block";
+
+  startTimer();
+  startHearts();
+
+  document.getElementById("music").play();
+}
+
+function startTimer(){
+
+var startDate = new Date("February 14, 2023 10:00:00").getTime();
+
+setInterval(function(){
+
+var now = new Date().getTime();
+var diff = now - startDate;
+
+var days = Math.floor(diff/(1000*60*60*24));
+var hours = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+var minutes = Math.floor((diff%(1000*60*60))/(1000*60));
+var seconds = Math.floor((diff%(1000*60))/1000);
+
+document.getElementById("timer").innerHTML =
+"I have loved you for ❤️<br>" +
+days+" days " +
+hours+" hours " +
+minutes+" minutes " +
+seconds+" seconds";
+
+},1000);
+
+}
+
+function startHearts(){
+
+setInterval(function(){
+
+var heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(heart);
+
+setTimeout(function(){
+heart.remove();
+},6000);
+
+},300);
+
+}
+
+</script>
+
+</body>
+</html>
